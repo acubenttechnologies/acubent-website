@@ -3,12 +3,13 @@ import { PageHeader } from "@/components/shared/section-header";
 import { FadeIn } from "@/components/motion/fade-in";
 import { ContactForm } from "@/components/forms/contact-form";
 import { siteConfig } from "@/lib/site-config";
+import { PhoneContactLink } from "@/components/shared/phone-contact-link";
 import { Mail, Phone, MapPin, Linkedin, Github } from "lucide-react";
 
 export const metadata = createMetadata({
   title: "Contact",
   description:
-    "Contact Acubent for software engineering, AI solutions, and enterprise application development. Email acubenttechnologies@gmail.com or call +91 8448119916 / +91 8826262508.",
+    `Contact Acubent for software engineering, AI solutions, and enterprise application development. Email ${siteConfig.email} or call ${siteConfig.phones.map((p) => p.display).join(" / ")}.`,
   path: "/contact",
 });
 
@@ -54,15 +55,13 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <p className="font-medium text-sm">Phone</p>
-                        <div className="space-y-1">
+                        <div className="space-y-2">
                           {siteConfig.phones.map((phone) => (
-                            <a
+                            <PhoneContactLink
                               key={phone.raw}
-                              href={`tel:${phone.raw}`}
-                              className="block text-muted-foreground text-sm hover:text-primary transition-colors"
-                            >
-                              {phone.display}
-                            </a>
+                              phone={phone}
+                              className="text-muted-foreground text-sm"
+                            />
                           ))}
                         </div>
                       </div>
@@ -112,8 +111,13 @@ export default function ContactPage() {
                   <h3 className="font-display font-semibold mb-2">Response time</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     We typically respond within one business day. For urgent inquiries,
-                    call us directly at {siteConfig.phones.map((p) => p.display).join(" or ")}.
+                    message us on WhatsApp:
                   </p>
+                  <div className="mt-3 flex flex-col gap-2">
+                    {siteConfig.phones.map((phone) => (
+                      <PhoneContactLink key={phone.raw} phone={phone} className="text-sm" />
+                    ))}
+                  </div>
                 </div>
               </FadeIn>
             </div>

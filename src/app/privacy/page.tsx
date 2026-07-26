@@ -1,5 +1,6 @@
 import { createMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/shared/section-header";
+import { PhoneContactLink } from "@/components/shared/phone-contact-link";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = createMetadata({
@@ -79,8 +80,13 @@ export default function PrivacyPage() {
               <a href={`mailto:${siteConfig.email}`} className="text-primary hover:underline">
                 {siteConfig.email}
               </a>{" "}
-              or {siteConfig.phones.map((p) => p.display).join(" / ")}.
+              or on WhatsApp:
             </p>
+            <div className="mt-3 flex flex-col gap-2">
+              {siteConfig.phones.map((phone) => (
+                <PhoneContactLink key={phone.raw} phone={phone} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

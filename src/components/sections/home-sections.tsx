@@ -4,13 +4,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion/fade-in";
 import { SectionHeader } from "@/components/shared/section-header";
-import { ServiceCard } from "@/components/shared/cards";
+import { ServiceMarquee } from "@/components/sections/service-marquee";
+import { CaseStudyMarquee } from "@/components/sections/case-study-marquee";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { processSteps, aiCapabilities, whyAcubent, statistics, faqs, testimonialsStructure } from "@/data/company";
-import { getFeaturedCaseStudies } from "@/data/case-studies";
-import { IndustryCard, CaseStudyCard } from "@/components/shared/cards";
+import { caseStudies } from "@/data/case-studies";
+import { IndustryCard } from "@/components/shared/cards";
 import { AnimatedCounter } from "@/components/motion/counter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CTASection } from "@/components/shared/section-header";
@@ -65,18 +66,9 @@ export function ServicesSection() {
             align="center"
           />
         </FadeIn>
-        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featured.map((service) => (
-            <StaggerItem key={service.slug}>
-              <ServiceCard
-                title={service.title}
-                description={service.shortDescription}
-                href={`/services/${service.slug}`}
-                icon={service.icon}
-              />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+        <FadeIn delay={0.1}>
+          <ServiceMarquee services={featured} />
+        </FadeIn>
         <FadeIn className="mt-12 text-center">
           <Link
             href="/services"
@@ -173,8 +165,6 @@ export function ProcessSection() {
 }
 
 export function CaseStudiesSection() {
-  const featured = getFeaturedCaseStudies();
-
   return (
     <section className="section-padding bg-muted/30">
       <div className="container-wide">
@@ -186,19 +176,9 @@ export function CaseStudiesSection() {
             align="center"
           />
         </FadeIn>
-        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featured.map((study) => (
-            <StaggerItem key={study.slug}>
-              <CaseStudyCard
-                title={study.title}
-                subtitle={study.subtitle}
-                category={study.category}
-                href={`/case-studies/${study.slug}`}
-                year={study.year}
-              />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+        <FadeIn delay={0.1}>
+          <CaseStudyMarquee studies={caseStudies} />
+        </FadeIn>
         <FadeIn className="mt-12 text-center">
           <Link
             href="/case-studies"

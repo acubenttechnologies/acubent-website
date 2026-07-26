@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
+import { PhoneContactLink } from "@/components/shared/phone-contact-link";
 import { footerLinks, siteConfig } from "@/lib/site-config";
 import { Separator } from "@/components/ui/separator";
 
@@ -12,7 +13,7 @@ export function Footer() {
       <div className="container-wide section-padding pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
           <div className="lg:col-span-2">
-            <Logo imageClassName="h-14 w-14" />
+            <Logo imageClassName="h-24 w-auto md:h-32" />
             <p className="mt-4 text-muted-foreground leading-relaxed max-w-sm">
               {siteConfig.usp}
             </p>
@@ -25,14 +26,7 @@ export function Footer() {
                 {siteConfig.email}
               </a>
               {siteConfig.phones.map((phone) => (
-                <a
-                  key={phone.raw}
-                  href={`tel:${phone.raw}`}
-                  className="inline-flex items-center gap-2 hover:text-primary transition-colors"
-                >
-                  <Phone className="h-4 w-4" />
-                  {phone.display}
-                </a>
+                <PhoneContactLink key={phone.raw} phone={phone} />
               ))}
             </div>
             <div className="mt-6 flex items-center gap-4">

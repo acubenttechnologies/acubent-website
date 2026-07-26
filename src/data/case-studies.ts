@@ -14,6 +14,7 @@ export type CaseStudy = {
   results: string[];
   futureScope: string[];
   year: string;
+  image?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -78,6 +79,7 @@ export const caseStudies: CaseStudy[] = [
       "Multi-tenant SaaS deployment model",
     ],
     year: "2024",
+    image: "/images/case-studies/ChatSpher.jpeg",
   },
   {
     slug: "ecommerce-platform",
@@ -132,6 +134,7 @@ export const caseStudies: CaseStudy[] = [
       "International shipping and multi-currency support",
     ],
     year: "2024",
+    image: "/images/case-studies/E-Commerc.jpeg",
   },
   {
     slug: "food-delivery-system",
@@ -185,6 +188,7 @@ export const caseStudies: CaseStudy[] = [
       "Kitchen display system integration",
     ],
     year: "2023",
+    image: "/images/case-studies/FoodDeliverySyste.jpeg",
   },
   {
     slug: "butler-bot",
@@ -236,6 +240,7 @@ export const caseStudies: CaseStudy[] = [
       "Multi-property deployment support",
     ],
     year: "2024",
+    image: "/images/case-studies/ButlerBo.jpeg",
   },
   {
     slug: "semantic-kernel-chat-service",
@@ -287,6 +292,7 @@ export const caseStudies: CaseStudy[] = [
       "Admin UI for prompt and model management",
     ],
     year: "2024",
+    image: "/images/case-studies/ChatCompletionServic.jpeg",
   },
   {
     slug: "image-ocr-system",
@@ -338,6 +344,7 @@ export const caseStudies: CaseStudy[] = [
       "Integration with document intelligence pipelines",
     ],
     year: "2023",
+    image: "/images/case-studies/ImageOCRSyste.jpeg",
   },
 ];
 

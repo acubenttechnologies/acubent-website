@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Brain,
@@ -79,13 +80,27 @@ type CaseStudyCardProps = {
   category: string;
   href: string;
   year: string;
+  image?: string;
 };
 
-export function CaseStudyCard({ title, subtitle, category, href, year }: CaseStudyCardProps) {
+export function CaseStudyCard({ title, subtitle, category, href, year, image }: CaseStudyCardProps) {
   return (
     <Link href={href} className="group block h-full">
       <Card className="h-full overflow-hidden border-border/60 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300">
-        <div className="h-2 bg-gradient-to-r from-primary via-brand-cyan to-primary/50" />
+        {image ? (
+          <div className="relative aspect-video w-full overflow-hidden border-b border-border/60 bg-muted/30">
+            <Image
+              src={image}
+              alt={title}
+              fill
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              unoptimized={process.env.NODE_ENV === "development"}
+            />
+          </div>
+        ) : (
+          <div className="h-2 bg-gradient-to-r from-primary via-brand-cyan to-primary/50" />
+        )}
         <CardHeader>
           <div className="flex items-center justify-between mb-2">
             <Badge variant="secondary">{category}</Badge>

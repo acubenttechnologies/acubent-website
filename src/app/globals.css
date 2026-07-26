@@ -116,4 +116,23 @@
   .animate-marquee:hover {
     animation-play-state: paused;
   }
+
+  .animate-marquee-services {
+    animation: marquee 55s linear infinite;
+  }
+
+  .animate-marquee-services:hover {
+    animation-play-state: paused;
+  }
+
+  .service-marquee-track {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    touch-action: pan-x;
+  }
+
+  .service-marquee-track::-webkit-scrollbar {
+    display: none;
+  }
 }

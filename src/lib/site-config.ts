@@ -9,9 +9,11 @@ export const siteConfig = {
   phones: [
     { display: "+91 8448119916", raw: "8448119916" },
     { display: "+91 8826262508", raw: "8826262508" },
+    { display: "+91 7668615923", raw: "7668615923" },
   ],
   linkedin: "https://www.linkedin.com/company/acubent/",
   logo: "/api/logo",
+  ogImage: "/images/og/ImageOCRSyste.jpeg",
   github: "https://github.com/acubent",
   philosophy:
     "Technology should solve business problems, not create complexity.",

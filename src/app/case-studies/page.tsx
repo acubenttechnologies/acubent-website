@@ -31,6 +31,7 @@ export default function CaseStudiesPage() {
                   category={study.category}
                   href={`/case-studies/${study.slug}`}
                   year={study.year}
+                  image={study.image}
                 />
               </StaggerItem>
             ))}

@@ -44,10 +44,10 @@ export function Navbar() {
       )}
     >
       <nav
-        className="container-wide flex h-16 md:h-20 items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="container-wide flex h-[4.75rem] md:h-24 items-center justify-between px-4 sm:px-6 lg:px-8"
         aria-label="Main navigation"
       >
-        <Logo variant="icon" />
+        <Logo variant="navbar" />
 
         <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (

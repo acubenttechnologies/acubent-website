@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Sora, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { ThemeProvider } from "@/components/theme/theme-provider";
+import { Providers } from "@/app/providers";
 import { createMetadata, organizationJsonLd } from "@/lib/metadata";
 import "./globals.css";
 
@@ -28,8 +28,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   ...createMetadata(),
   icons: {
-    icon: "/api/favicon",
-    apple: "/api/logo",
+    icon: [
+      { url: "/api/favicon", sizes: "32x32", type: "image/png" },
+      { url: "/api/favicon", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/api/favicon",
   },
   manifest: "/manifest.json",
 };
@@ -59,7 +62,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col font-sans">
-        <ThemeProvider>
+        <Providers>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -71,7 +74,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-        </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );

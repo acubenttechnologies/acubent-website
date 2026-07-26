@@ -11,6 +11,7 @@ export type Service = {
   technologies: string[];
   useCases: string[];
   icon: string;
+  image?: string;
 };
 
 export const serviceCategories = [
@@ -53,6 +54,7 @@ export const services: Service[] = [
       "Data management and reporting tools",
     ],
     icon: "Code2",
+    image: "/images/services/CustomSoftwareDevelopmen.jpeg",
   },
   {
     slug: "enterprise-applications",
@@ -86,6 +88,7 @@ export const services: Service[] = [
       "B2B partner management systems",
     ],
     icon: "Building2",
+    image: "/images/services/EnterpriseApplication.jpeg",
   },
   {
     slug: "saas-development",
@@ -119,6 +122,7 @@ export const services: Service[] = [
       "White-label software solutions",
     ],
     icon: "Cloud",
+    image: "/images/services/SaaSDevelopmen.jpeg",
   },
   {
     slug: "ai-solutions",
@@ -152,6 +156,7 @@ export const services: Service[] = [
       "Intelligent workflow automation",
     ],
     icon: "Brain",
+    image: "/images/services/AISolution.jpeg",
   },
   {
     slug: "llm-integration",
@@ -185,6 +190,7 @@ export const services: Service[] = [
       "Domain-specific copilots",
     ],
     icon: "MessageSquare",
+    image: "/images/services/LLMIntegratio.jpeg",
   },
   {
     slug: "document-intelligence",
@@ -218,6 +224,7 @@ export const services: Service[] = [
       "Compliance document review",
     ],
     icon: "FileSearch",
+    image: "/images/services/DocumentIntelligenc.jpeg",
   },
   {
     slug: "ocr-solutions",

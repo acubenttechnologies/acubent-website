@@ -5,12 +5,10 @@ import { cn } from "@/lib/utils";
 type LogoProps = {
   className?: string;
   imageClassName?: string;
-  variant?: "icon" | "full";
+  variant?: "navbar" | "footer" | "icon";
 };
 
-export function Logo({ className, imageClassName, variant = "full" }: LogoProps) {
-  const src = variant === "icon" ? "/api/favicon" : siteConfig.logo;
-
+export function Logo({ className, imageClassName, variant = "footer" }: LogoProps) {
   return (
     <Link
       href="/"
@@ -19,14 +17,16 @@ export function Logo({ className, imageClassName, variant = "full" }: LogoProps)
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={src}
+        src={siteConfig.logo}
         alt={siteConfig.name}
-        width={variant === "icon" ? 40 : 48}
-        height={variant === "icon" ? 40 : 48}
+        width={variant === "icon" ? 40 : 220}
+        height={variant === "icon" ? 40 : 64}
         className={cn(
-          variant === "icon"
-            ? "h-9 w-9 md:h-10 md:w-10 rounded-md"
-            : "h-12 w-12 rounded-md",
+          variant === "navbar"
+            ? "h-16 w-auto md:h-[4.5rem]"
+            : variant === "icon"
+              ? "h-9 w-9 md:h-10 md:w-10 object-contain"
+              : "h-12 w-auto",
           imageClassName
         )}
         fetchPriority="high"
