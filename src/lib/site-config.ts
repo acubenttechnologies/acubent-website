@@ -14,7 +14,7 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/company/acubent/",
   logo: "/api/logo",
   logoLight: "/api/logo-light",
-  ogImage: "/images/og/OG%20IMAGE.png",
+  ogImage: "/images/og/OG_IMAGE.png",
   github: "https://github.com/acubent",
   philosophy:
     "Technology should solve business problems, not create complexity.",
