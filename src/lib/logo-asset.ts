@@ -3,9 +3,18 @@ import { join } from "node:path";
 import sharp from "sharp";
 
 export const logoFilePath = join(process.cwd(), "docs", "Acubent_pngLogo.png");
+export const logoLightFilePath = join(
+  process.cwd(),
+  "docs",
+  "Acubent_white_Background_Logo.png"
+);
 
 export function getLogoPng() {
   return readFileSync(logoFilePath);
+}
+
+export function getLogoLightPng() {
+  return readFileSync(logoLightFilePath);
 }
 
 export const logoPngHeaders = {

@@ -1,21 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 
 const AUTO_SCROLL_SPEED = 1.4;
+const MOUSE_MAX_SPEED = 4;
+const MOUSE_DEAD_ZONE = 0.12;
 const RESUME_DELAY_MS = 3500;
-const DRAG_THRESHOLD = 6;
-const CARD_GAP = 24;
+const DRAG_THRESHOLD = 10;
 
 type HorizontalCardMarqueeProps<T> = {
   items: T[];
   getKey: (item: T) => string;
   renderCard: (item: T) => ReactNode;
-  prevLabel?: string;
-  nextLabel?: string;
   slideClassName?: string;
 };
 
@@ -23,15 +20,16 @@ export function HorizontalCardMarquee<T>({
   items,
   getKey,
   renderCard,
-  prevLabel = "Previous items",
-  nextLabel = "Next items",
   slideClassName = "w-[min(85vw,320px)] shrink-0 sm:w-[340px]",
 }: HorizontalCardMarqueeProps<T>) {
   const shouldReduceMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const loopWidthRef = useRef(0);
   const offsetRef = useRef(0);
   const isPausedRef = useRef(false);
+  const isHoveringRef = useRef(false);
+  const mouseRatioRef = useRef(0);
   const isPointerDown = useRef(false);
   const isDragging = useRef(false);
   const dragMoved = useRef(false);
@@ -74,13 +72,23 @@ export function HorizontalCardMarquee<T>({
     }, delay);
   }, []);
 
-  const pauseAutoPlay = useCallback(
-    (resumeAfter = RESUME_DELAY_MS) => {
-      isPausedRef.current = true;
-      scheduleResume(resumeAfter);
-    },
-    [scheduleResume]
-  );
+  const updateMouseRatio = useCallback((clientX: number) => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const rect = container.getBoundingClientRect();
+    const normalized = (clientX - rect.left) / rect.width;
+    const centered = normalized - 0.5;
+
+    if (Math.abs(centered) < MOUSE_DEAD_ZONE) {
+      mouseRatioRef.current = 0;
+      return;
+    }
+
+    const sign = centered > 0 ? 1 : -1;
+    const magnitude = (Math.abs(centered) - MOUSE_DEAD_ZONE) / (0.5 - MOUSE_DEAD_ZONE);
+    mouseRatioRef.current = sign * Math.min(1, magnitude);
+  }, []);
 
   useEffect(() => {
     measureLoop();
@@ -103,7 +111,11 @@ export function HorizontalCardMarquee<T>({
     let rafId = 0;
     const tick = () => {
       if (!isPausedRef.current && !isDragging.current) {
-        offsetRef.current -= AUTO_SCROLL_SPEED;
+        if (isHoveringRef.current) {
+          offsetRef.current -= mouseRatioRef.current * MOUSE_MAX_SPEED;
+        } else {
+          offsetRef.current -= AUTO_SCROLL_SPEED;
+        }
         normalizeOffset();
         applyOffset();
       }
@@ -117,8 +129,25 @@ export function HorizontalCardMarquee<T>({
     };
   }, [shouldReduceMotion, isReady, applyOffset, normalizeOffset]);
 
+  const handleMouseEnter = () => {
+    isHoveringRef.current = true;
+  };
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    isHoveringRef.current = true;
+    updateMouseRatio(event.clientX);
+  };
+
+  const handleMouseLeave = () => {
+    isHoveringRef.current = false;
+    mouseRatioRef.current = 0;
+  };
+
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
+
+    const target = event.target as HTMLElement;
+    if (target.closest("a, button, [role='button']")) return;
 
     isPointerDown.current = true;
     isDragging.current = false;
@@ -167,15 +196,6 @@ export function HorizontalCardMarquee<T>({
     }
   };
 
-  const scrollByDirection = (direction: -1 | 1) => {
-    const slide = trackRef.current?.querySelector<HTMLElement>("[data-marquee-slide]");
-    const amount = slide ? slide.offsetWidth + CARD_GAP : 340;
-    offsetRef.current += direction * amount;
-    normalizeOffset();
-    applyOffset();
-    pauseAutoPlay();
-  };
-
   if (shouldReduceMotion) {
     return (
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -188,35 +208,16 @@ export function HorizontalCardMarquee<T>({
 
   return (
     <div className="relative -mx-4 w-[calc(100%+2rem)] sm:-mx-6 sm:w-[calc(100%+3rem)] lg:-mx-8 lg:w-[calc(100%+4rem)]">
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        aria-label={prevLabel}
-        onClick={() => scrollByDirection(-1)}
-        className="absolute left-2 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 rounded-full border-border/80 bg-background/90 shadow-card backdrop-blur-sm md:flex"
-      >
-        <ChevronLeft className="h-5 w-5" />
-      </Button>
-
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        aria-label={nextLabel}
-        onClick={() => scrollByDirection(1)}
-        className="absolute right-2 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 rounded-full border-border/80 bg-background/90 shadow-card backdrop-blur-sm md:flex"
-      >
-        <ChevronRight className="h-5 w-5" />
-      </Button>
-
       <div
+        ref={containerRef}
         className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+        onMouseEnter={handleMouseEnter}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onPointerLeave={endDrag}
         onClickCapture={handleClickCapture}
       >
         <div

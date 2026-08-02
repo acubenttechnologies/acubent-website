@@ -7,11 +7,13 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { ServiceMarquee } from "@/components/sections/service-marquee";
 import { CaseStudyMarquee } from "@/components/sections/case-study-marquee";
 import { siteConfig } from "@/lib/site-config";
-import { services } from "@/data/services";
+import { services, getHomepageServices } from "@/data/services";
 import { industries } from "@/data/industries";
 import { processSteps, aiCapabilities, whyAcubent, statistics, faqs, testimonialsStructure } from "@/data/company";
+import { getFeaturedReviews } from "@/data/reviews";
 import { caseStudies } from "@/data/case-studies";
 import { IndustryCard } from "@/components/shared/cards";
+import { ReviewCard } from "@/components/shared/review-card";
 import { AnimatedCounter } from "@/components/motion/counter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CTASection } from "@/components/shared/section-header";
@@ -53,7 +55,7 @@ export function IntroSection() {
 }
 
 export function ServicesSection() {
-  const featured = services.slice(0, 6);
+  const featured = getHomepageServices();
 
   return (
     <section className="section-padding bg-muted/30">
@@ -275,6 +277,8 @@ export function StatisticsSection() {
 }
 
 export function TestimonialsSection() {
+  const featuredReviews = getFeaturedReviews();
+
   return (
     <section className="section-padding">
       <div className="container-wide">
@@ -285,19 +289,37 @@ export function TestimonialsSection() {
             align="center"
           />
         </FadeIn>
-        <FadeIn>
-          <div className="mx-auto max-w-2xl text-center rounded-xl border border-dashed border-border bg-muted/30 p-12">
-            <p className="text-muted-foreground leading-relaxed">
-              {testimonialsStructure.message}
-            </p>
-            <Link
-              href="/case-studies"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
-            >
-              Explore case studies <ArrowRight className="h-4 w-4" />
-            </Link>
+        {featuredReviews.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredReviews.map((review, index) => (
+              <FadeIn key={review.id} delay={index * 0.05}>
+                <ReviewCard review={review} />
+              </FadeIn>
+            ))}
           </div>
-        </FadeIn>
+        ) : (
+          <FadeIn>
+            <div className="mx-auto max-w-2xl text-center rounded-xl border border-dashed border-border bg-muted/30 p-12">
+              <p className="text-muted-foreground leading-relaxed">
+                {testimonialsStructure.message}
+              </p>
+              <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  href="/reviews"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
+                >
+                  Share your review <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/case-studies"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary hover:gap-3 transition-all"
+                >
+                  Explore case studies <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </FadeIn>
+        )}
       </div>
     </section>
   );

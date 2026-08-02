@@ -457,7 +457,150 @@ export const services: Service[] = [
     ],
     icon: "Wrench",
   },
+  {
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
+    shortDescription:
+      "Native and cross-platform iOS and Android applications engineered for performance, security, and scale.",
+    description:
+      "We design and build mobile applications that deliver reliable experiences on iOS and Android. From consumer apps to B2B field tools, every build includes solid architecture, secure API integration, and production-ready deployment to the App Store and Google Play.",
+    category: "software",
+    problem:
+      "Businesses need mobile presence, but poorly built apps suffer from crashes, slow performance, weak security, and painful store approval processes.",
+    solution:
+      "Mobile engineering with clear architecture, native or cross-platform options, secure backend integration, and structured release management.",
+    process: [
+      "Product scoping and platform strategy",
+      "UX alignment and technical architecture",
+      "Iterative development with device testing",
+      "Store submission and post-launch support",
+    ],
+    benefits: [
+      "Reliable iOS and Android experiences",
+      "Secure API and authentication integration",
+      "Performance-optimized mobile architecture",
+      "App Store and Play Store deployment support",
+    ],
+    technologies: ["React Native", "Flutter", "Swift", "Kotlin", "ASP.NET Core", "Firebase", "REST APIs"],
+    useCases: [
+      "Customer-facing mobile applications",
+      "B2B field service and operations apps",
+      "E-commerce and loyalty mobile apps",
+      "Internal productivity and workflow apps",
+    ],
+    icon: "Smartphone",
+  },
+  {
+    slug: "wordpress-development",
+    title: "WordPress Development",
+    shortDescription:
+      "Custom WordPress websites and CMS solutions built for performance, security, and easy content management.",
+    description:
+      "We build professional WordPress sites and content platforms — custom themes, plugin integration, SEO-friendly structure, and hardened deployments. Whether marketing sites or content-heavy portals, we engineer WordPress as a maintainable business asset.",
+    category: "software",
+    problem:
+      "Generic WordPress templates create slow, insecure sites that are difficult to maintain, poorly optimized, and hard to scale as content and traffic grow.",
+    solution:
+      "Custom WordPress development with performance optimization, security best practices, structured content modeling, and clean handoff for your team.",
+    process: [
+      "Requirements and content structure planning",
+      "Theme and component development",
+      "Plugin integration and customization",
+      "Performance, security, and launch optimization",
+    ],
+    benefits: [
+      "Fast, SEO-ready WordPress experiences",
+      "Custom design aligned with your brand",
+      "Secure configuration and update strategy",
+      "Content workflows your team can manage",
+    ],
+    technologies: ["WordPress", "PHP", "MySQL", "Elementor", "WooCommerce", "Cloudflare", "REST APIs"],
+    useCases: [
+      "Corporate and marketing websites",
+      "Blog and content publishing platforms",
+      "Landing pages and campaign sites",
+      "WordPress + WooCommerce storefronts",
+    ],
+    icon: "Layout",
+  },
+  {
+    slug: "shopify-development",
+    title: "Shopify Store Development",
+    shortDescription:
+      "Shopify e-commerce stores with custom themes, integrations, and conversion-focused storefront engineering.",
+    description:
+      "We build and optimize Shopify stores for brands that need more than a basic template — custom theme development, app integrations, checkout optimization, and scalable storefront architecture that supports growth.",
+    category: "software",
+    problem:
+      "Out-of-the-box Shopify setups often limit branding, conversion optimization, and integration with inventory, CRM, and fulfillment systems.",
+    solution:
+      "Engineered Shopify storefronts with custom themes, third-party integrations, performance tuning, and analytics-ready e-commerce architecture.",
+    process: [
+      "Store strategy and catalog structure planning",
+      "Theme customization or custom development",
+      "Payment, shipping, and app integrations",
+      "Launch, QA, and conversion optimization",
+    ],
+    benefits: [
+      "Brand-aligned Shopify storefronts",
+      "Reliable payment and fulfillment integrations",
+      "Mobile-optimized shopping experiences",
+      "Scalable foundation for catalog growth",
+    ],
+    technologies: ["Shopify", "Liquid", "JavaScript", "Shopify Apps", "Stripe", "Klaviyo", "Google Analytics"],
+    useCases: [
+      "D2C brand Shopify stores",
+      "Shopify redesign and migration projects",
+      "Custom product and collection experiences",
+      "Multi-channel commerce integrations",
+    ],
+    icon: "ShoppingBag",
+  },
+  {
+    slug: "ux-ui-design",
+    title: "UX/UI Design & Product Design",
+    shortDescription:
+      "User-centered interface design, wireframes, and prototypes that improve usability and support business goals.",
+    description:
+      "We design digital experiences that are clear, usable, and aligned with your product strategy. From research and wireframes to high-fidelity UI and design systems, our design work bridges user needs and engineering execution.",
+    category: "transformation",
+    problem:
+      "Products with poor UX create friction, low conversion, and expensive rework during development because design decisions were never validated early.",
+    solution:
+      "Structured UX/UI design with user flows, wireframes, interactive prototypes, and developer-ready design specifications.",
+    process: [
+      "Discovery, user flows, and information architecture",
+      "Wireframing and interactive prototyping",
+      "Visual UI design and component systems",
+      "Design handoff and implementation support",
+    ],
+    benefits: [
+      "Improved usability and user satisfaction",
+      "Higher conversion and engagement rates",
+      "Reduced development rework and ambiguity",
+      "Consistent, scalable design systems",
+    ],
+    technologies: ["Figma", "Adobe XD", "Design Systems", "Prototyping", "User Flow Mapping", "Accessibility (WCAG)"],
+    useCases: [
+      "Web and mobile app interface design",
+      "SaaS dashboard and admin UX",
+      "E-commerce UX optimization",
+      "Design system creation for product teams",
+    ],
+    icon: "Palette",
+  },
 ];
+
+export const homepageExcludedServiceSlugs = [
+  "api-development",
+  "ocr-solutions",
+  "legacy-modernization",
+] as const;
+
+export function getHomepageServices(): Service[] {
+  const excluded = new Set<string>(homepageExcludedServiceSlugs);
+  return services.filter((service) => !excluded.has(service.slug));
+}
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);

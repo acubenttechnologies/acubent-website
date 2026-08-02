@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { siteConfig } from "@/lib/site-config";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -58,7 +59,7 @@ export function ContactForm() {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Something went wrong. Please email us directly at acubenttechnologies@gmail.com"
+          : `Something went wrong. Please email us directly at ${siteConfig.email}`
       );
     }
   };
@@ -83,7 +84,7 @@ export function ContactForm() {
             <AlertCircle className="h-5 w-5 shrink-0" />
             <p className="text-sm">
               {errorMessage ||
-                "Something went wrong. Please email us directly at acubenttechnologies@gmail.com"}
+                `Something went wrong. Please email us directly at ${siteConfig.email}`}
             </p>
           </div>
         )}

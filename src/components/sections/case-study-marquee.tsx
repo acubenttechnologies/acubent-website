@@ -13,8 +13,6 @@ export function CaseStudyMarquee({ studies }: CaseStudyMarqueeProps) {
     <HorizontalCardMarquee
       items={studies}
       getKey={(study) => study.slug}
-      prevLabel="Previous case studies"
-      nextLabel="Next case studies"
       renderCard={(study) => (
         <CaseStudyCard
           title={study.title}

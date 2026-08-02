@@ -16,6 +16,10 @@ export const technologyCategories: TechCategory[] = [
     technologies: [
       { name: "ASP.NET Core", description: "High-performance web APIs and MVC applications" },
       { name: "C#", description: "Type-safe, enterprise-grade application development" },
+      { name: "Java", description: "Proven platform for secure, scalable enterprise systems" },
+      { name: "Spring Boot", description: "Java framework for production microservices and APIs" },
+      { name: "Python", description: "Versatile language for APIs, AI pipelines, and automation" },
+      { name: "FastAPI", description: "Modern Python framework for high-performance APIs" },
       { name: "Node.js", description: "Event-driven JavaScript runtime for scalable services" },
       { name: "REST APIs", description: "Well-designed API contracts for system integration" },
     ],
@@ -27,6 +31,8 @@ export const technologyCategories: TechCategory[] = [
     technologies: [
       { name: "React", description: "Component-based UI development" },
       { name: "Next.js", description: "Full-stack React framework with SSR and SSG" },
+      { name: "Angular", description: "Enterprise frontend framework for large-scale web applications" },
+      { name: "Vue.js", description: "Progressive framework for interactive user interfaces" },
       { name: "TypeScript", description: "Type-safe JavaScript for reliable frontends" },
       { name: "Tailwind CSS", description: "Utility-first CSS for consistent design systems" },
     ],
@@ -40,17 +46,20 @@ export const technologyCategories: TechCategory[] = [
       { name: "Azure OpenAI", description: "Enterprise OpenAI deployment on Azure infrastructure" },
       { name: "Google Gemini", description: "Multi-modal AI for diverse application requirements" },
       { name: "Semantic Kernel", description: "Microsoft AI orchestration and plugin framework" },
+      { name: "LangChain", description: "LLM application frameworks and workflow orchestration" },
     ],
   },
   {
     id: "database",
     title: "Databases",
-    description: "Relational and in-memory data stores optimized for application requirements.",
+    description: "Relational, document, and in-memory data stores for modern applications.",
     technologies: [
       { name: "SQL Server", description: "Enterprise relational database for .NET applications" },
       { name: "PostgreSQL", description: "Advanced open-source relational database" },
       { name: "MySQL", description: "Widely-deployed relational database system" },
+      { name: "MongoDB", description: "Flexible NoSQL document database for scalable apps" },
       { name: "Redis", description: "In-memory caching and session management" },
+      { name: "Firebase", description: "Real-time database and mobile backend services" },
     ],
   },
   {
@@ -60,6 +69,7 @@ export const technologyCategories: TechCategory[] = [
     technologies: [
       { name: "Microsoft Azure", description: "Enterprise cloud platform with AI and DevOps services" },
       { name: "Amazon Web Services", description: "Comprehensive cloud infrastructure and services" },
+      { name: "Google Cloud", description: "Cloud infrastructure, data, and AI services" },
       { name: "Vercel", description: "Frontend-optimized deployment for Next.js applications" },
     ],
   },
@@ -69,9 +79,32 @@ export const technologyCategories: TechCategory[] = [
     description: "Automated pipelines, containerization, and development workflow tooling.",
     technologies: [
       { name: "Docker", description: "Containerization for consistent deployment environments" },
+      { name: "Kubernetes", description: "Container orchestration for scalable production workloads" },
+      { name: "Terraform", description: "Infrastructure as code for cloud provisioning" },
       { name: "GitHub", description: "Version control and collaborative development" },
       { name: "GitHub Actions", description: "CI/CD automation for build, test, and deploy" },
       { name: "CI/CD", description: "Continuous integration and delivery pipelines" },
+    ],
+  },
+  {
+    id: "mobile",
+    title: "Mobile",
+    description: "Cross-platform and native mobile engineering for iOS and Android.",
+    technologies: [
+      { name: "React Native", description: "Cross-platform iOS and Android applications" },
+      { name: "Flutter", description: "High-performance cross-platform UI toolkit" },
+      { name: "Swift", description: "Native iOS application development" },
+      { name: "Kotlin", description: "Native Android application development" },
+    ],
+  },
+  {
+    id: "commerce-cms",
+    title: "E-Commerce & CMS",
+    description: "Storefront, content, and commerce platform engineering.",
+    technologies: [
+      { name: "Shopify", description: "E-commerce platform development and integrations" },
+      { name: "WordPress", description: "CMS and marketing website engineering" },
+      { name: "WooCommerce", description: "WordPress-based e-commerce extensions" },
     ],
   },
   {

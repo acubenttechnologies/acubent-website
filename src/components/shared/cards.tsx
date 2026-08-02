@@ -15,6 +15,10 @@ import {
   Workflow,
   Wrench,
   ArrowUpRight,
+  Layout,
+  Palette,
+  ShoppingBag,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -35,6 +39,10 @@ const iconMap: Record<string, LucideIcon> = {
   ArrowUpRight,
   Workflow,
   Wrench,
+  Smartphone,
+  Layout,
+  ShoppingBag,
+  Palette,
 };
 
 export function ServiceIcon({ name, className }: { name: string; className?: string }) {

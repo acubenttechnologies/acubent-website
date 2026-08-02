@@ -20,6 +20,16 @@ type ContactEmailData = {
   message: string;
 };
 
+type ReviewEmailData = {
+  name: string;
+  email: string;
+  company?: string;
+  role?: string;
+  rating: number;
+  message: string;
+  consent: true;
+};
+
 export class EmailConfigError extends Error {
   constructor(message: string) {
     super(message);
@@ -116,7 +126,7 @@ function formatSmtpError(error: unknown): string {
   if (message.includes("Invalid login") || message.includes("535")) {
     return [
       "Gmail rejected the App Password. Fix steps:",
-      "1. Log in to acubenttechnologies@gmail.com (not another Google account).",
+      "1. Log in to the Google account configured in SMTP_USER (e.g. contact@acubent.com).",
       "2. Enable 2-Step Verification: https://myaccount.google.com/security",
       "3. Delete old App Passwords and create a NEW one: https://myaccount.google.com/apppasswords",
       "4. Copy the 16-character password (no spaces) into SMTP_PASS in .env.local",
@@ -167,6 +177,65 @@ export async function sendContactEmail(data: ContactEmailData): Promise<void> {
         "",
         "Message:",
         data.message,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    });
+  } catch (error) {
+    if (error instanceof EmailConfigError) {
+      throw error;
+    }
+    throw new EmailSendError(formatSmtpError(error));
+  }
+}
+
+export async function sendReviewEmail(data: ReviewEmailData): Promise<void> {
+  const config = getSmtpConfig();
+
+  if (!config) {
+    throw new EmailConfigError(
+      "SMTP is not configured. Set SMTP_USER and SMTP_PASS in .env.local, then restart the dev server."
+    );
+  }
+
+  const recipient = sanitizeEnv(process.env.SMTP_TO) || config.user;
+  const stars = "★".repeat(data.rating) + "☆".repeat(5 - data.rating);
+
+  try {
+    const transporter = await createGmailTransporter(config.user, config.pass);
+
+    await transporter.sendMail({
+      from: `"Acubent Website" <${config.user}>`,
+      to: recipient,
+      replyTo: data.email,
+      subject: `[Acubent Review] ${data.rating}/5 from ${data.name}`,
+      html: `
+        <h2>New client review submission</h2>
+        <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+        ${data.company ? `<p><strong>Company:</strong> ${escapeHtml(data.company)}</p>` : ""}
+        ${data.role ? `<p><strong>Role:</strong> ${escapeHtml(data.role)}</p>` : ""}
+        <p><strong>Rating:</strong> ${data.rating}/5 (${stars})</p>
+        <p><strong>Publish consent:</strong> Yes</p>
+        <p><strong>Review:</strong></p>
+        <p>${escapeHtml(data.message).replace(/\n/g, "<br>")}</p>
+        <hr>
+        <p><em>Add approved reviews manually to src/data/reviews.ts</em></p>
+      `,
+      text: [
+        "New client review submission",
+        "",
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        data.company ? `Company: ${data.company}` : "",
+        data.role ? `Role: ${data.role}` : "",
+        `Rating: ${data.rating}/5`,
+        "Publish consent: Yes",
+        "",
+        "Review:",
+        data.message,
+        "",
+        "Add approved reviews manually to src/data/reviews.ts",
       ]
         .filter(Boolean)
         .join("\n"),

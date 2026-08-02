@@ -13,8 +13,6 @@ export function ServiceMarquee({ services }: ServiceMarqueeProps) {
     <HorizontalCardMarquee
       items={services}
       getKey={(service) => service.slug}
-      prevLabel="Previous services"
-      nextLabel="Next services"
       renderCard={(service) => (
         <ServiceCard
           title={service.title}

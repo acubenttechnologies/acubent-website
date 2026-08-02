@@ -5,7 +5,7 @@
 ### Brand Name
 
 **Acubent
-email - acubenttechnologies@gmail.com**
+email - contact@acubent.com**
 
 **LinkedIn - https://linkedin.com/in/acubent**
 

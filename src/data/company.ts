@@ -187,7 +187,7 @@ export const faqs = [
   {
     question: "How do I get started?",
     answer:
-      "Reach out through our contact page or email us at acubenttechnologies@gmail.com. We'll schedule a discovery call to understand your requirements and determine if we're the right engineering partner for your project.",
+      "Reach out through our contact page or email us at contact@acubent.com. We'll schedule a discovery call to understand your requirements and determine if we're the right engineering partner for your project.",
   },
   {
     question: "Do you provide ongoing maintenance and support?",

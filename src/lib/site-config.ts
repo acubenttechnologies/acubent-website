@@ -5,7 +5,7 @@ export const siteConfig = {
   description:
     "Acubent designs and develops intelligent software, AI-powered solutions, enterprise applications, and scalable SaaS products for modern businesses.",
   url: "https://acubent.com",
-  email: "acubenttechnologies@gmail.com",
+  email: "contact@acubent.com",
   phones: [
     { display: "+91 8448119916", raw: "8448119916" },
     { display: "+91 8826262508", raw: "8826262508" },
@@ -13,7 +13,8 @@ export const siteConfig = {
   ],
   linkedin: "https://www.linkedin.com/company/acubent/",
   logo: "/api/logo",
-  ogImage: "/images/og/ImageOCRSyste.jpeg",
+  logoLight: "/api/logo-light",
+  ogImage: "/images/og/OG%20IMAGE.png",
   github: "https://github.com/acubent",
   philosophy:
     "Technology should solve business problems, not create complexity.",
@@ -72,6 +73,7 @@ export const footerLinks = {
   ],
   resources: [
     { label: "Insights", href: "/insights" },
+    { label: "Reviews", href: "/reviews" },
     { label: "FAQ", href: "/faq" },
     { label: "Industries", href: "/industries" },
     { label: "Sitemap", href: "/sitemap" },
